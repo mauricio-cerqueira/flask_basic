@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Bem-vindo</title>
+</head>
+<body>
+    <h2>Digite seu nome</h2>
+    <form method="post">
+        <input type="text" name="nome" required>
+        <input type="text" name="sobrenome" required>
+
+        <button type="submit">Enviar</button>
+    </form>
+
+    {% if nome %}
+        <h3>Bem vindo {{ nome }} {{ sobrenome }}</h3>
+        <h4>Lista de itens:</h4>
+        <ul>
+            {% for item in lista %}
+                <li>{{ item }}</li>
+            {% endfor %}
+        </ul>   
+    {% endif %}
+
+    <p><a href="/senai">Ir para Senai</a></p>
+</body>
+</html>
